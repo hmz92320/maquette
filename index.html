@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Keyf Restaurant – Grill turc authentique au feu de bois à Thiais (94). Cuisine halal, ambiance chaleureuse et familiale."/>
+<title>Keyf Restaurant | Grill Turc Authentique – Thiais (94)</title>
+
+<!-- Google Fonts – display=swap so system fonts render immediately -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+/* ────────────────────────────────────────────────────
+   VARIABLES & RESET
+──────────────────────────────────────────────────── */
+:root{
+  --gold:#c9a84c; --gold-l:#e8c96d; --gold-d:#7a5e1a;
+  --black:#09080a; --dark:#13111a; --dark2:#1c1928;
+  --cream:#f4eed8; --txt:#c8bfaa; --mid:#8a7f6a;
+  --h:'Cormorant Garamond',Palatino,'Palatino Linotype',Georgia,serif;
+  --b:'Raleway',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --r:6px; --t:.35s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--b);background:var(--black);color:var(--txt);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+svg.ico{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:middle;flex-shrink:0}
+
+/* ────────────────────────────────────────────────────
+   PRELOADER  (auto-hides via CSS animation — always works)
+──────────────────────────────────────────────────── */
+#preloader{
+  position:fixed;inset:0;background:var(--black);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:9999;
+  animation:preloaderHide .7s ease forwards 2s;
+}
+@keyframes preloaderHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+#preloader.gone{opacity:0!important;visibility:hidden!important;pointer-events:none!important;animation:none!important}
+.pre-word{font-family:var(--h);font-size:clamp(2.5rem,7vw,4rem);font-weight:700;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;animation:fadeUp .8s ease forwards}
+.pre-bar{height:1px;background:var(--gold);width:0;margin-top:1rem;animation:growBar 1.4s ease .3s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes growBar{to{width:220px}}
+
+/* ────────────────────────────────────────────────────
+   UTILITY
+──────────────────────────────────────────────────── */
+.wrap{width:90%;max-width:1200px;margin-inline:auto}
+.sec{padding:6rem 0}
+.eyebrow{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.eyebrow::before,.eyebrow::after{content:'—';margin-inline:.4rem;opacity:.55}
+.h-xl{font-family:var(--h);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:600;line-height:1.15;color:var(--cream)}
+.h-lg{font-family:var(--h);font-size:clamp(1.8rem,4vw,3rem);font-weight:600;color:var(--cream);line-height:1.2}
+.h-md{font-family:var(--h);font-size:clamp(1.3rem,2.5vw,1.9rem);font-weight:600;color:var(--cream)}
+.sec-hd{text-align:center;margin-bottom:3.5rem}
+.orn{display:flex;align-items:center;gap:.9rem;justify-content:center;color:var(--gold);font-size:.6rem;opacity:.55;margin:1rem 0}
+.orn::before,.orn::after{content:'';flex:1;max-width:70px;height:1px;background:var(--gold)}
+.gdiv{display:flex;align-items:center;gap:1rem;margin:1.5rem 0}
+.gdiv::before,.gdiv::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.gdiv span{font-size:.5rem;color:var(--gold);letter-spacing:.2em}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.85rem 2rem;border:none;cursor:pointer;font-family:var(--b);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-radius:var(--r);transition:var(--t)}
+.btn-g{background:var(--gold);color:var(--black)}
+.btn-g:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.3)}
+.btn-o{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn-o:hover{background:var(--gold);color:var(--black);transform:translateY(-2px)}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rvl{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease}
+.rvr{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease}
+.rv.in,.rvl.in,.rvr.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+.halal{display:inline-flex;align-items:center;gap:.4rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.22);color:var(--gold);font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .75rem;border-radius:50px}
+
+/* ────────────────────────────────────────────────────
+   NAVBAR
+──────────────────────────────────────────────────── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.3rem 0;transition:background .4s,padding .4s,box-shadow .4s}
+#nav.sc{background:rgba(9,8,10,.95);backdrop-filter:blur(14px);padding:.85rem 0;box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.nav-in{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--h);font-size:1.55rem;font-weight:700;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.logo b{color:var(--cream)}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--txt);transition:color var(--t);position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width var(--t)}
+.nav-links a:hover{color:var(--gold)}.nav-links a:hover::after{width:100%}
+.nav-cta{padding:.55rem 1.4rem;font-size:.62rem}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.4rem}
+.burger span{display:block;width:23px;height:2px;background:var(--gold);border-radius:2px;transition:var(--t)}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:998;opacity:0;pointer-events:none;transition:opacity .4s}
+.mob-ov.on{opacity:1;pointer-events:all}
+.mob-menu{position:fixed;top:0;right:-100%;width:min(300px,82vw);height:100vh;background:var(--dark2);border-left:1px solid rgba(201,168,76,.12);z-index:999;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:3rem 2.2rem;gap:1.8rem;transition:right .4s cubic-bezier(.77,0,.18,1)}
+.mob-menu.on{right:0}
+.mob-menu a{font-family:var(--h);font-size:1.5rem;color:var(--cream);font-weight:500;transition:color var(--t)}
+.mob-menu a:hover{color:var(--gold)}
+
+/* ────────────────────────────────────────────────────
+   HERO  (pure CSS — no external image)
+──────────────────────────────────────────────────── */
+#hero{
+  position:relative;min-height:100svh;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 100%,rgba(180,70,0,.45) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 25% at 25% 95%,rgba(160,50,0,.25) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 25% at 75% 95%,rgba(180,60,0,.25) 0%,transparent 60%),
+    linear-gradient(180deg,#09080a 0%,#12090a 40%,#1a0c06 100%);
+}
+/* animated ember particles */
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ember{position:absolute;bottom:-10px;border-radius:50%;background:var(--gold);opacity:0;animation:floatUp linear infinite}
+@keyframes floatUp{
+  0%{opacity:0;transform:translateY(0) translateX(0) scale(1)}
+  20%{opacity:.7}
+  80%{opacity:.3}
+  100%{opacity:0;transform:translateY(-90vh) translateX(var(--dx,0)) scale(.2)}
+}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(9,8,10,.3) 0%,rgba(9,8,10,.15) 40%,rgba(9,8,10,.8) 100%)}
+.hero-body{position:relative;text-align:center;padding:0 1.5rem;max-width:820px}
+.hero-pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);border-radius:50px;padding:.4rem 1.1rem;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem;animation:fadeUp .8s ease .2s both}
+.hero-title{font-family:var(--h);font-size:clamp(3.2rem,10vw,7.5rem);font-weight:700;color:#fff;letter-spacing:.06em;text-transform:uppercase;line-height:1;margin-bottom:.5rem;animation:fadeUp .8s ease .3s both}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-sub{font-family:var(--h);font-size:clamp(.95rem,2.5vw,1.35rem);color:var(--txt);font-style:italic;letter-spacing:.08em;margin-bottom:2.2rem;animation:fadeUp .8s ease .45s both}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s ease .55s both}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);animation:scrollBounce 2.2s ease infinite}
+@keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0)}55%{transform:translateX(-50%) translateY(7px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ────────────────────────────────────────────────────
+   STATS BAR
+──────────────────────────────────────────────────── */
+#stats{background:var(--dark2);border-top:1px solid rgba(201,168,76,.12);border-bottom:1px solid rgba(201,168,76,.12);padding:2.2rem 0}
+.stats-g{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{text-align:center;padding:.8rem;border-right:1px solid rgba(201,168,76,.1)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:var(--h);font-size:clamp(1.7rem,3vw,2.6rem);font-weight:700;color:var(--gold);line-height:1;margin-bottom:.2rem}
+.stat-l{font-size:.62rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--mid)}
+
+/* ────────────────────────────────────────────────────
+   ABOUT  (CSS visuals — no external images)
+──────────────────────────────────────────────────── */
+#about{background:var(--black)}
+.about-g{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
+.about-vis{position:relative}
+.about-frame{
+  width:100%;aspect-ratio:4/5;border-radius:var(--r);
+  background:
+    radial-gradient(ellipse at 50% 80%,rgba(150,60,0,.45) 0%,transparent 65%),
+    linear-gradient(135deg,#12090a 0%,#1e0e0a 40%,#2d1508 70%,#1e0e0a 100%);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,168,76,.08);
+  overflow:hidden;
+  position:relative;
+}
+.about-frame-art{
+  font-family:var(--h);font-size:clamp(5rem,12vw,9rem);
+  color:rgba(201,168,76,.06);font-style:italic;letter-spacing:-.02em;
+  user-select:none;pointer-events:none;
+  position:absolute;bottom:-1rem;right:.5rem;
+  line-height:1;
+}
+.about-frame-center{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;gap:1rem;
+  padding:2rem;text-align:center;
+}
+.fire-icon{font-size:3.5rem;animation:flicker 2s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(1.06) scaleX(.97)}}
+.about-frame-txt{font-family:var(--h);color:var(--gold);font-size:1rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7}
+.about-accent{
+  position:absolute;bottom:-1.8rem;right:-1.8rem;
+  width:52%;aspect-ratio:1;border-radius:var(--r);
+  background:
+    radial-gradient(ellipse at 40% 60%,rgba(160,60,0,.5) 0%,transparent 70%),
+    linear-gradient(135deg,#0a0600,#2a1000,#3d1800);
+  border:4px solid var(--black);
+  display:flex;align-items:center;justify-content:center;
+}
+.about-accent-n{font-family:var(--h);font-size:2.2rem;color:rgba(201,168,76,.35);font-style:italic}
+.about-badge{position:absolute;top:1.8rem;left:-1.4rem;background:var(--gold);color:var(--black);padding:.9rem 1.1rem;border-radius:var(--r);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.about-badge-n{display:block;font-family:var(--h);font-size:1.9rem;font-weight:700;line-height:1}
+.about-badge-l{font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-top:.1rem}
+.about-txt p{line-height:1.9;color:var(--txt);font-size:.92rem;margin-bottom:1.1rem}
+.about-feat{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.8rem}
+.feat-row{display:flex;align-items:center;gap:.65rem;font-size:.78rem;font-weight:500;color:var(--txt)}
+.feat-ico{color:var(--gold);flex-shrink:0;font-size:.95rem}
+
+/* ────────────────────────────────────────────────────
+   MENU CARDS  (gradient visuals — no external images)
+──────────────────────────────────────────────────── */
+#menu{background:var(--dark)}
+.menu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem}
+.mc{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:var(--r);overflow:hidden;transition:transform var(--t),box-shadow var(--t),border-color var(--t)}
+.mc:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.55);border-color:rgba(201,168,76,.3)}
+.mc-vis{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden}
+.mc-vis-icon{position:relative;z-index:1;opacity:.4;transition:opacity .4s,transform .4s}
+.mc:hover .mc-vis-icon{opacity:.65;transform:scale(1.12)}
+.v1{background:linear-gradient(160deg,#0d0400 0%,#2d1000 50%,#4a1e00 100%)}
+.v2{background:linear-gradient(160deg,#0a0300 0%,#241000 50%,#3d1800 100%)}
+.v3{background:linear-gradient(160deg,#080400 0%,#201000 50%,#351a00 100%)}
+.v4{background:linear-gradient(160deg,#0a0900 0%,#1f1c00 50%,#333000 100%)}
+.v5{background:linear-gradient(160deg,#0a0400 0%,#200d00 50%,#351500 100%)}
+.v6{background:linear-gradient(160deg,#0c0010 0%,#1a0025 50%,#2d0040 100%)}
+.mc-body{padding:1.4rem}
+.mc-tag{font-size:.58rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.mc-title{font-family:var(--h);font-size:1.25rem;font-weight:600;color:var(--cream);margin-bottom:.35rem}
+.mc-desc{font-size:.78rem;line-height:1.7;color:var(--mid)}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.05)}
+.mc-price{font-family:var(--h);font-size:1.1rem;color:var(--gold);font-weight:600}
+.mc-ico-wrap{width:32px;height:32px;border:1px solid rgba(201,168,76,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.75rem}
+
+/* ────────────────────────────────────────────────────
+   EXPERIENCE STRIP  (CSS gradient)
+──────────────────────────────────────────────────── */
+#exp-strip{
+  position:relative;padding:7rem 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 50%,rgba(90,30,0,.5) 0%,transparent 65%),
+    linear-gradient(135deg,#09080a 0%,#140a06 60%,#09080a 100%);
+}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.exp-list{margin-top:2.2rem;display:flex;flex-direction:column;gap:1.1rem}
+.exp-item{display:flex;align-items:flex-start;gap:1rem}
+.exp-ico{width:46px;height:46px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem;flex-shrink:0}
+.exp-txt h4{font-family:var(--h);font-size:1.05rem;color:var(--cream);margin-bottom:.15rem}
+.exp-txt p{font-size:.8rem;color:var(--mid);line-height:1.65}
+/* decorative side visual */
+.exp-visual{display:flex;align-items:center;justify-content:center}
+.exp-card-art{
+  width:100%;max-width:380px;aspect-ratio:3/4;
+  background:
+    radial-gradient(ellipse at 50% 70%,rgba(200,80,0,.35) 0%,transparent 65%),
+    linear-gradient(180deg,#0d0500 0%,#1a0900 50%,#260e02 100%);
+  border-radius:var(--r);border:1px solid rgba(201,168,76,.1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+  padding:2.5rem;
+}
+.exp-card-art-flame{font-size:4rem;animation:flicker 1.8s ease-in-out infinite}
+.exp-card-art-txt{font-family:var(--h);font-size:1.6rem;font-style:italic;color:rgba(201,168,76,.6);text-align:center;line-height:1.3}
+.exp-card-art-sub{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--mid);text-align:center}
+
+/* ────────────────────────────────────────────────────
+   GALLERY  (CSS gradient cells — no external images)
+──────────────────────────────────────────────────── */
+#gallery{background:var(--black)}
+.gal-g{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:220px;gap:.5rem}
+.gi{border-radius:var(--r);overflow:hidden;position:relative;cursor:default}
+.gi.tall{grid-row:span 2}
+.gi.wide{grid-column:span 2}
+.gi-bg{position:absolute;inset:0;transition:transform .5s ease}
+.gi:hover .gi-bg{transform:scale(1.04)}
+.gi-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .35s}
+.gi:hover .gi-overlay{background:rgba(0,0,0,.25)}
+.gi-cap{position:absolute;bottom:0;left:0;right:0;padding:1.4rem 1.2rem;background:linear-gradient(to top,rgba(9,8,10,.9),transparent);transform:translateY(8px);opacity:0;transition:transform .35s,opacity .35s}
+.gi:hover .gi-cap{transform:translateY(0);opacity:1}
+.gi-cap span{display:block;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.gi-cap p{font-size:.8rem;color:var(--cream);margin-top:.15rem}
+/* also show label always (subtle) */
+.gi-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;pointer-events:none;transition:opacity .35s}
+.gi:hover .gi-label{opacity:.2}
+.gi-label-ico{font-size:2.2rem;opacity:.3}
+.gi-label-txt{font-family:var(--h);font-size:1.2rem;color:rgba(201,168,76,.5);letter-spacing:.1em;font-style:italic}
+
+/* Gallery gradient backgrounds */
+.g-fire .gi-bg{background:radial-gradient(ellipse at 50% 90%,rgba(200,70,0,.6) 0%,transparent 65%),linear-gradient(170deg,#0a0200,#2d1000,#4d2000)}
+.g-kebab .gi-bg{background:radial-gradient(ellipse at 50% 85%,rgba(160,55,0,.45) 0%,transparent 65%),linear-gradient(160deg,#090300,#201000,#381a00)}
+.g-ambi .gi-bg{background:radial-gradient(ellipse at 40% 60%,rgba(120,50,10,.4) 0%,transparent 70%),linear-gradient(135deg,#090609,#180e10,#201015)}
+.g-rest .gi-bg{background:radial-gradient(ellipse at 30% 60%,rgba(150,70,10,.4) 0%,transparent 60%),radial-gradient(ellipse at 70% 40%,rgba(120,50,0,.25) 0%,transparent 55%),linear-gradient(135deg,#09080a,#151010,#1c1208)}
+.g-saveurs .gi-bg{background:radial-gradient(ellipse at 50% 70%,rgba(80,100,0,.4) 0%,transparent 65%),linear-gradient(135deg,#060900,#101a00,#1a2a00)}
+.g-maison .gi-bg{background:radial-gradient(ellipse at 50% 65%,rgba(30,50,100,.4) 0%,transparent 65%),linear-gradient(135deg,#060608,#0c0e18,#121525)}
+
+/* ────────────────────────────────────────────────────
+   REVIEWS
+──────────────────────────────────────────────────── */
+#reviews{background:var(--dark)}
+.stars{color:var(--gold);font-size:.82rem;letter-spacing:.06em}
+.rat-sum{display:flex;align-items:center;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;padding:1.8rem;background:var(--dark2);border-radius:var(--r);border:1px solid rgba(201,168,76,.1)}
+.rat-big .n{font-family:var(--h);font-size:3.4rem;font-weight:700;color:var(--gold);line-height:1}
+.rat-big .t{font-size:.68rem;color:var(--mid);margin-top:.25rem}
+.rat-div{width:1px;height:56px;background:rgba(201,168,76,.14)}
+.rat-bars{flex:1;min-width:190px;max-width:280px;display:flex;flex-direction:column;gap:.45rem}
+.rb-row{display:flex;align-items:center;gap:.6rem;font-size:.7rem}
+.rb-row .lbl{color:var(--mid);width:28px;text-align:right}
+.rb-wrap{flex:1;height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.rb-fill{height:100%;background:var(--gold);border-radius:2px}
+.rb-row .pct{color:var(--mid);width:26px}
+/* slider */
+.rev-outer{overflow:hidden}
+.rev-track{display:flex;transition:transform .55s cubic-bezier(.77,0,.18,1);will-change:transform}
+.rev-card{flex:none;background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:var(--r);padding:1.8rem;display:flex;flex-direction:column;gap:.9rem;transition:border-color var(--t)}
+.rev-card:hover{border-color:rgba(201,168,76,.28)}
+.rev-hd{display:flex;align-items:center;gap:.9rem}
+.rev-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--gold));display:flex;align-items:center;justify-content:center;font-family:var(--h);font-size:1.05rem;font-weight:700;color:var(--black);flex-shrink:0}
+.rev-nm{font-size:.83rem;font-weight:600;color:var(--cream)}
+.rev-mt{font-size:.7rem;color:var(--mid);margin-top:.08rem}
+.rev-txt{font-size:.83rem;line-height:1.8;color:var(--txt);font-style:italic;position:relative;padding-left:1.1rem}
+.rev-txt::before{content:'"';position:absolute;left:0;top:-.2rem;font-size:1.9rem;color:var(--gold);font-family:var(--h);line-height:1;opacity:.55}
+.rev-nav{display:flex;gap:.7rem;justify-content:center;margin-top:2rem}
+.rev-nav button{width:40px;height:40px;border:1px solid rgba(201,168,76,.28);background:transparent;color:var(--gold);border-radius:50%;cursor:pointer;transition:var(--t);font-size:.85rem;font-family:inherit}
+.rev-nav button:hover{background:var(--gold);color:var(--black)}
+.rev-dots{display:flex;gap:.45rem;align-items:center;justify-content:center;margin-top:1.3rem}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(201,168,76,.28);transition:all .35s;cursor:pointer}
+.dot.on{background:var(--gold);width:18px;border-radius:3px}
+
+/* ────────────────────────────────────────────────────
+   EVENTS
+──────────────────────────────────────────────────── */
+#events{background:var(--black)}
+.ev-g{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.ev-c{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:var(--r);padding:2.2rem;position:relative;overflow:hidden;transition:border-color var(--t),transform var(--t)}
+.ev-c:hover{border-color:rgba(201,168,76,.32);transform:translateY(-4px)}
+.ev-ico{font-size:2rem;margin-bottom:1rem;display:flex;color:var(--gold)}
+.ev-c h3{font-family:var(--h);font-size:1.4rem;color:var(--cream);margin-bottom:.5rem}
+.ev-c p{font-size:.82rem;line-height:1.75;color:var(--mid);margin-bottom:1.3rem}
+.ev-bg{position:absolute;bottom:-1rem;right:-1rem;font-size:5.5rem;color:rgba(201,168,76,.04);pointer-events:none;display:flex}
+
+/* ────────────────────────────────────────────────────
+   CONTACT
+──────────────────────────────────────────────────── */
+#contact{background:var(--dark)}
+.ct-g{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.ct-items{display:flex;flex-direction:column;gap:1.3rem;margin-top:1.8rem}
+.ct-item{display:flex;align-items:flex-start;gap:.9rem}
+.ct-ico{width:42px;height:42px;border:1px solid rgba(201,168,76,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.85rem;flex-shrink:0}
+.ct-txt h4{font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.ct-txt p,.ct-txt a{font-size:.85rem;color:var(--txt);line-height:1.6}
+.ct-txt a:hover{color:var(--gold)}
+.hr-g{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .7rem;margin-top:.4rem}
+.hr-row{display:flex;justify-content:space-between;font-size:.8rem}
+.hr-row .day{color:var(--mid)}.hr-row .time{color:var(--cream);font-weight:500}
+.form-box{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:var(--r);padding:2.2rem}
+.form-box h3{font-family:var(--h);font-size:1.7rem;color:var(--cream);margin-bottom:1.3rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fg{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.9rem}
+.fg label{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.fg input,.fg select,.fg textarea{background:var(--dark);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);color:var(--cream);font-family:var(--b);font-size:.85rem;padding:.8rem .95rem;outline:none;transition:border-color var(--t);-webkit-appearance:none;appearance:none}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%23c9a84c' d='M5 7L0 2h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.2rem;background-color:var(--dark);cursor:pointer}
+.fg select option{background:var(--dark2)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(201,168,76,.45)}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.18)}
+.fg textarea{resize:vertical;min-height:95px}
+.f-note{font-size:.72rem;color:var(--mid);margin-top:.45rem;display:flex;align-items:center;gap:.35rem}
+
+/* ────────────────────────────────────────────────────
+   MAP
+──────────────────────────────────────────────────── */
+#map-sec{background:var(--black);padding:0}
+.map-wrap{position:relative;height:400px;overflow:hidden}
+.map-wrap iframe{width:100%;height:100%;border:none;filter:grayscale(25%) contrast(1.1)}
+.map-card{position:absolute;top:50%;left:5%;transform:translateY(-50%);background:var(--dark2);border:1px solid rgba(201,168,76,.18);border-radius:var(--r);padding:1.8rem;width:min(280px,86vw);box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.map-card h3{font-family:var(--h);font-size:1.35rem;color:var(--cream);margin-bottom:.9rem}
+.map-row{display:flex;align-items:center;gap:.65rem;font-size:.8rem;color:var(--txt);margin-bottom:.55rem}
+.map-row-ico{color:var(--gold);width:13px;flex-shrink:0;font-size:.85rem}
+
+/* ────────────────────────────────────────────────────
+   FOOTER
+──────────────────────────────────────────────────── */
+#foot{background:var(--dark2);border-top:1px solid rgba(201,168,76,.1);padding:3.5rem 0 2rem}
+.foot-g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+.foot-brand .logo{font-size:1.8rem;margin-bottom:.7rem;display:block}
+.foot-brand p{font-size:.8rem;line-height:1.8;color:var(--mid);margin-bottom:1.3rem}
+.soc{display:flex;gap:.6rem}
+.soc-a{width:36px;height:36px;border:1px solid rgba(201,168,76,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mid);font-size:.8rem;transition:var(--t)}
+.soc-a:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.foot-col h4{font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem}
+.foot-col ul li{margin-bottom:.6rem}
+.foot-col ul li a{font-size:.8rem;color:var(--mid);transition:color var(--t)}
+.foot-col ul li a:hover{color:var(--gold)}
+.foot-col p{font-size:.8rem;color:var(--mid);line-height:1.8}
+.foot-bot{border-top:1px solid rgba(255,255,255,.05);padding-top:1.8rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
+.foot-bot p{font-size:.72rem;color:var(--mid)}
+
+/* ── back-to-top ── */
+#btt{position:fixed;bottom:1.8rem;right:1.8rem;width:42px;height:42px;background:var(--gold);color:var(--black);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:900;opacity:0;pointer-events:none;transform:translateY(8px);transition:var(--t);box-shadow:0 4px 18px rgba(201,168,76,.35)}
+#btt.on{opacity:1;pointer-events:all;transform:translateY(0)}
+#btt:hover{background:var(--gold-l);transform:translateY(-2px)}
+
+/* ────────────────────────────────────────────────────
+   RESPONSIVE
+──────────────────────────────────────────────────── */
+@media(max-width:1024px){
+  .about-g{gap:2.5rem}
+  .foot-g{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:768px){
+  .sec{padding:4.5rem 0}
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+  .about-g,.exp-grid,.ct-g{grid-template-columns:1fr}
+  .about-accent{width:42%;right:0;bottom:-1.5rem}
+  .about-badge{left:-.5rem}
+  .stats-g{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .gal-g{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .gi.tall{grid-row:span 1}.gi.wide{grid-column:span 2}
+  .ev-g{grid-template-columns:1fr}
+  .foot-g{grid-template-columns:1fr}
+  .foot-bot{flex-direction:column;text-align:center}
+  .map-card{left:50%;transform:translate(-50%,-50%);width:90%}
+  .map-wrap{height:480px}
+  .rat-sum{flex-direction:column;gap:1rem}
+  .rat-div{width:70%;height:1px}
+  .form-box{padding:1.6rem}
+  .exp-visual{display:none}
+}
+@media(max-width:480px){
+  .hero-ctas{flex-direction:column;align-items:center}
+  .gal-g{grid-template-columns:1fr;grid-auto-rows:200px}
+  .gi.wide{grid-column:span 1}
+  .about-feat{grid-template-columns:1fr}
+  .about-accent{display:none}
+  .f-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- INLINE SVG ICON SPRITES (no CDN needed) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 1c0 0-5 5-5 11a5 5 0 0010 0c0-3-1.5-5.5-3-7.5C13.5 6 13 8 11 8c1-2 1-7-1-7z"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M11 2v7c0 1.7-1.3 3-3 3H7v9a1 1 0 01-2 0V12H4c-1.7 0-3-1.3-3-3V2h2v6h1V2h2v6h1V2h4zM22 2v20a1 1 0 01-2 0V13h-1c-1.7 0-3-1.3-3-3 0-4.4 2.7-7.4 4-8h2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M6.05 8.72C4.07 11.3 4 15.6 6.87 18.88L5.5 20.5a1 1 0 001.5 1.3L8.5 20c3.8 2.4 8.6 1.4 11.2-2.5C22 14 22 8 18 4c-1.5 5-3 7-8 8 1.13-.66 3-3 1.86-5.7C11 4 7.5 6.7 6.05 8.72z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2zM5.5 16L7 19.5 10.5 18 7 16.5 5.5 13 4 16.5.5 18 4 19.5 5.5 23 7 19.5 5.5 16zM18.5 16l1.5 3.5L23.5 18 20 16.5 18.5 13 17 16.5 13.5 18 17 19.5 18.5 23 20 19.5 18.5 16z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9A2 2 0 0011 2H4a2 2 0 00-2 2v7a2 2 0 00.59 1.42l9 9a2 2 0 002.82 0l7-7a2 2 0 00-.01-2.84zM5.5 7A1.5 1.5 0 114 5.5 1.5 1.5 0 015.5 7z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9a2.5 2.5 0 012.5 2.5z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M18.92 6.01A5.99 5.99 0 0013 2H5a6 6 0 00-5.92 5.01L18 14v-1.27L5.08 8H13a4 4 0 013.27 1.69l2.65.75zM3 17h18v2H3zm1.5-3.5A1.5 1.5 0 103 15a1.5 1.5 0 001.5-1.5zm13 0A1.5 1.5 0 1016 15a1.5 1.5 0 001.5-1.5z"/><path d="M1 7l1.5 7h17L21 7zM4.5 13A1.5 1.5 0 113 11.5 1.5 1.5 0 014.5 13zm13 0a1.5 1.5 0 111.5-1.5 1.5 1.5 0 01-1.5 1.5z"/></symbol>
+  <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M15 22H9l1-7H8l2-5h4l2 5h-2l1 7z"/></symbol>
+  <symbol id="i-bread" viewBox="0 0 24 24"><path d="M20 6H4C2.9 6 2 6.9 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM4 8h16v3H4V8zm0 10v-5h16v5H4z"/></symbol>
+  <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M21.95 10.99A10 10 0 0122 12C22 17.52 17.52 22 12 22S2 17.52 2 12 6.48 2 12 2c.34 0 .67.02 1 .05-.03.31-.05.63-.05.95C12.95 8.02 15.98 11.05 21.95 10.99zM8.5 14a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm3 4a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm4.5-4a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24"><path d="M12 6c1.11 0 2-.89 2-2 0-.74-.4-1.38-1-1.72V1h-2v1.28C10.4 2.62 10 3.26 10 4c0 1.11.89 2 2 2zm4 3H8a2 2 0 00-2 2v2a2 2 0 002 2h8a2 2 0 002-2v-2a2 2 0 00-2-2zm-4 3.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zM20 17H4l-2 4h20l-2-4z"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M20 6h-2.18A3 3 0 0015 4H9a3 3 0 00-2.82 2H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2zM9 4h6v2H9V4zm11 15H4V8h16v11z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5a6 6 0 00-5-5.91V4a1 1 0 00-2 0v1.09A6 6 0 006 11v5l-2 2v1h16v-1l-2-2z"/></symbol>
+  <symbol id="i-drum" viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.298 7.298 0 0017 13v-2h-2a5.298 5.298 0 01-5-3.3l-1-2.2c-.35-.61-1.05-1-1.75-1-.3 0-.6.07-.85.2L2 6v5h2V7.75l2.6-1.25-1.8 6.5h5.2l-1.2 5.4 2.09.98z"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="i-chev-u" viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+  <symbol id="i-check-c" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm0 16H5V8h14v11zm-7-9H7v5h5v-5z"/></symbol>
+  <symbol id="i-dir" viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.16 8.16 0 004.77 1.52V6.74a4.85 4.85 0 01-1-.05z"/></symbol>
+  <symbol id="i-gg" viewBox="0 0 24 24"><path d="M21.35 11.1H12.18V13.83H18.69C18.36 17.64 15.19 19.27 12.19 19.27C8.36 19.27 5 16.25 5 12C5 7.9 8.2 4.73 12.2 4.73C15.29 4.73 17.1 6.7 17.1 6.7L19 4.72C19 4.72 16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12C2.03 17.05 6.16 22 12.25 22C17.6 22 21.5 18.33 21.5 12.91C21.5 11.76 21.35 11.1 21.35 11.1V11.1Z"/></symbol>
+</svg>
+
+<!-- Helper: use icon -->
+<template id="ico-tpl"></template>
+
+<!-- PRELOADER -->
+<div id="preloader"><div class="pre-word">Keyf</div><div class="pre-bar"></div></div>
+
+<!-- BACK TO TOP -->
+<button id="btt" aria-label="Retour en haut"><svg class="ico" style="width:16px;height:16px"><use href="#i-chev-u"/></svg></button>
+
+<!-- MOBILE OVERLAY & MENU -->
+<div class="mob-ov" id="ov"></div>
+<nav class="mob-menu" id="mm">
+  <a href="#about"   class="ml">Notre Histoire</a>
+  <a href="#menu"    class="ml">La Carte</a>
+  <a href="#gallery" class="ml">Galerie</a>
+  <a href="#reviews" class="ml">Avis</a>
+  <a href="#events"  class="ml">Événements</a>
+  <a href="#contact" class="ml">Réserver</a>
+  <span class="halal" style="margin-top:.5rem">
+    <svg class="ico" style="width:12px;height:12px"><use href="#i-leaf"/></svg> 100% Halal
+  </span>
+</nav>
+
+<!-- NAVBAR -->
+<header id="nav">
+  <div class="wrap"><div class="nav-in">
+    <a href="#hero" class="logo">Keyf<b>.</b></a>
+    <ul class="nav-links">
+      <li><a href="#about">Histoire</a></li>
+      <li><a href="#menu">La Carte</a></li>
+      <li><a href="#gallery">Galerie</a></li>
+      <li><a href="#reviews">Avis</a></li>
+      <li><a href="#events">Événements</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-g nav-cta">Réserver</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div></div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="embers" id="embers"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-body">
+    <div class="hero-pill">
+      <svg class="ico" style="width:13px;height:13px"><use href="#i-fire"/></svg>
+      Grill au feu de bois · Thiais (94)
+    </div>
+    <h1 class="hero-title"><em>Keyf</em><br>Restaurant</h1>
+    <p class="hero-sub">Cuisine turque authentique &amp; grillades d'exception</p>
+    <div class="orn">✦</div>
+    <div class="hero-ctas">
+      <a href="#menu"    class="btn btn-g"><svg class="ico" style="width:14px;height:14px"><use href="#i-utensils"/></svg> Découvrir la carte</a>
+      <a href="#contact" class="btn btn-o"><svg class="ico" style="width:14px;height:14px"><use href="#i-cal"/></svg> Réserver une table</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Défiler</span>
+    <svg class="ico" style="width:14px;height:14px;color:var(--gold)"><use href="#i-chev-d"/></svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="wrap"><div class="stats-g">
+    <div class="stat rv d1"><div class="stat-n" data-t="4.8" data-d="1">0</div><div class="stat-l">Note Google ★</div></div>
+    <div class="stat rv d2"><div class="stat-n" data-t="30">0</div><div class="stat-l">Couverts en groupe</div></div>
+    <div class="stat rv d3"><div class="stat-n" data-t="100">0</div><div class="stat-l">% Halal certifié</div></div>
+    <div class="stat rv d4"><div class="stat-n" data-t="7">0</div><div class="stat-l">Jours sur 7</div></div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="wrap"><div class="about-g">
+
+    <div class="about-vis rvl">
+      <div class="about-frame">
+        <div class="about-frame-art">Keyf</div>
+        <div class="about-frame-center">
+          <div class="fire-icon">🔥</div>
+          <div class="about-frame-txt">Grill · Feu de Bois</div>
+          <div style="height:1px;width:80px;background:rgba(201,168,76,.2);margin-top:.3rem"></div>
+          <div style="font-family:var(--h);font-size:.95rem;color:rgba(201,168,76,.45);font-style:italic;text-align:center">Cuisine turque<br>authentique</div>
+        </div>
+      </div>
+      <div class="about-accent">
+        <div class="about-accent-n">★ 4.8</div>
+      </div>
+      <div class="about-badge">
+        <span class="about-badge-n">★4.8</span>
+        <span class="about-badge-l">Google<br>Reviews</span>
+      </div>
+    </div>
+
+    <div class="about-txt rvr">
+      <span class="eyebrow">Notre histoire</span>
+      <h2 class="h-lg">Un voyage culinaire<br><em style="color:var(--gold);font-style:italic;">au cœur de la Turquie</em></h2>
+      <div class="orn" style="justify-content:flex-start;margin:1rem 0 1.4rem">✦</div>
+      <p>Bienvenue au <strong style="color:var(--cream)">Keyf Restaurant</strong>, un établissement où la passion pour la cuisine turque authentique se vit à chaque bouchée. Installé au cœur de <strong style="color:var(--cream)">Thiais (94)</strong>, notre restaurant est né de l'amour des saveurs du terroir anatolien.</p>
+      <p>Nos grillades sont préparées <strong style="color:var(--cream)">au feu de bois</strong>, dans la pure tradition des <em>ocakbaşı</em> turques. Chaque pièce de viande est sélectionnée, marinée artisanalement et cuite avec précision. Nos produits, faits maison pour la plupart, témoignent de notre engagement.</p>
+      <p>Que vous veniez en famille, entre amis ou entre collègues, notre équipe — toujours souriante et aux petits soins — vous garantit un accueil chaleureux dans un cadre cosy et soigné.</p>
+      <div class="about-feat">
+        <div class="feat-row"><span class="feat-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-fire"/></svg></span> Grillades au feu de bois</div>
+        <div class="feat-row"><span class="feat-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-leaf"/></svg></span> 100% Halal certifié</div>
+        <div class="feat-row"><span class="feat-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-home"/></svg></span> Fait maison</div>
+        <div class="feat-row"><span class="feat-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-users"/></svg></span> Ambiance familiale</div>
+        <div class="feat-row"><span class="feat-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-star"/></svg></span> Viande de qualité</div>
+        <div class="feat-row"><span class="feat-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-sparkle"/></svg></span> Propreté irréprochable</div>
+      </div>
+      <div style="margin-top:1.8rem">
+        <a href="#menu" class="btn btn-o">Voir la carte <svg class="ico" style="width:13px;height:13px"><use href="#i-arrow-r"/></svg></a>
+      </div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="sec">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <span class="eyebrow">Nos spécialités</span>
+      <h2 class="h-lg">La carte</h2>
+      <p style="max-width:520px;margin:.9rem auto 0;font-size:.88rem;color:var(--mid);line-height:1.8">Des recettes ancestrales, des viandes nobles grillées à la perfection, et des saveurs authentiques qui font voyager.</p>
+    </div>
+    <div class="menu-g">
+
+      <div class="mc rv d1">
+        <div class="mc-vis v1"><span class="mc-vis-icon">🔥</span></div>
+        <div class="mc-body">
+          <div class="mc-tag">Spécialité du chef</div>
+          <div class="mc-title">Adana au feu de bois</div>
+          <div class="mc-desc">Brochettes d'agneau haché finement épicées, grillées sur braises de bois. Assaisonnement maîtrisé, cuisson précise, viande savoureuse.</div>
+          <div class="mc-foot"><span class="mc-price">Sur carte</span><span class="mc-ico-wrap"><svg class="ico" style="width:14px;height:14px"><use href="#i-fire"/></svg></span></div>
+        </div>
+      </div>
+
+      <div class="mc rv d2">
+        <div class="mc-vis v2"><span class="mc-vis-icon">🥙</span></div>
+        <div class="mc-body">
+          <div class="mc-tag">Incontournable</div>
+          <div class="mc-title">Assiette Kebab</div>
+          <div class="mc-desc">Servi généreux avec accompagnements frais, notre kebab est unanimement reconnu comme le meilleur du secteur. Une valeur sûre.</div>
+          <div class="mc-foot"><span class="mc-price">Sur carte</span><span class="mc-ico-wrap"><svg class="ico" style="width:14px;height:14px"><use href="#i-drum"/></svg></span></div>
+        </div>
+      </div>
+
+      <div class="mc rv d3">
+        <div class="mc-vis v3"><span class="mc-vis-icon">⭐</span></div>
+        <div class="mc-body">
+          <div class="mc-tag">Cuisine turque</div>
+          <div class="mc-title">Beyti &amp; Ali Nazik</div>
+          <div class="mc-desc">Le Beyti, brochette enroulée de lavash, et l'Ali Nazik, viande grillée sur purée d'aubergines fumées au yaourt — deux classiques ottomans sublimés.</div>
+          <div class="mc-foot"><span class="mc-price">Sur carte</span><span class="mc-ico-wrap"><svg class="ico" style="width:14px;height:14px"><use href="#i-star"/></svg></span></div>
+        </div>
+      </div>
+
+      <div class="mc rv d1">
+        <div class="mc-vis v4"><span class="mc-vis-icon">🫓</span></div>
+        <div class="mc-body">
+          <div class="mc-tag">Four à bois</div>
+          <div class="mc-title">Pide</div>
+          <div class="mc-desc">Notre pide dorée, légère et garnie, cuite au four traditionnel. La pâte moelleuse aux graines est une délice en soi — un régal à partager.</div>
+          <div class="mc-foot"><span class="mc-price">Sur carte</span><span class="mc-ico-wrap"><svg class="ico" style="width:14px;height:14px"><use href="#i-bread"/></svg></span></div>
+        </div>
+      </div>
+
+      <div class="mc rv d2">
+        <div class="mc-vis v5"><span class="mc-vis-icon">🍖</span></div>
+        <div class="mc-body">
+          <div class="mc-tag">Plat de caractère</div>
+          <div class="mc-title">Souris d'agneau</div>
+          <div class="mc-desc">Une souris d'agneau confite et fondante, servie avec sa purée onctueuse. Une pièce de caractère pour les amateurs de viande d'exception.</div>
+          <div class="mc-foot"><span class="mc-price">Sur carte</span><span class="mc-ico-wrap"><svg class="ico" style="width:14px;height:14px"><use href="#i-bell"/></svg></span></div>
+        </div>
+      </div>
+
+      <div class="mc rv d3">
+        <div class="mc-vis v6"><span class="mc-vis-icon">🍮</span></div>
+        <div class="mc-body">
+          <div class="mc-tag">Fin de repas</div>
+          <div class="mc-title">Desserts turcs</div>
+          <div class="mc-desc">Notre sélection de douceurs ottomanes — baklavas, künefe, sütlaç — clôture votre repas sur une note sucrée et parfumée inoubliable.</div>
+          <div class="mc-foot"><span class="mc-price">Sur carte</span><span class="mc-ico-wrap"><svg class="ico" style="width:14px;height:14px"><use href="#i-cookie"/></svg></span></div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2.8rem" class="rv">
+      <span style="display:inline-flex;align-items:center;gap:.35rem;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);color:#4ade80;font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.25rem .7rem;border-radius:50px">
+        <svg class="ico" style="width:11px;height:11px"><use href="#i-leaf"/></svg> 100% Halal
+      </span>
+      <p style="margin-top:1rem;font-size:.8rem;color:var(--mid)">Retrouvez l'intégralité de notre carte directement au restaurant.</p>
+      <a href="#contact" class="btn btn-g" style="margin-top:1rem">Réserver une table</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE STRIP -->
+<section id="exp-strip">
+  <div class="wrap"><div class="exp-grid">
+    <div class="rvl">
+      <span class="eyebrow">L'expérience Keyf</span>
+      <h2 class="h-lg">Un cadre<br><em style="color:var(--gold);font-style:italic;">unique &amp; chaleureux</em></h2>
+      <p style="margin-top:.9rem;font-size:.88rem;line-height:1.85;color:var(--txt)">Dès que vous franchissez notre porte, l'atmosphère chaleureuse vous enveloppe. La décoration soignée, la cheminée crépitante en hiver, et l'accueil de notre équipe créent une expérience inoubliable.</p>
+      <div class="exp-list">
+        <div class="exp-item"><div class="exp-ico"><svg class="ico" style="width:18px;height:18px"><use href="#i-fire"/></svg></div><div class="exp-txt"><h4>Cheminée &amp; chaleur</h4><p>Espace intérieur cosy avec cheminée, idéal pour un repas intimiste.</p></div></div>
+        <div class="exp-item"><div class="exp-ico"><svg class="ico" style="width:18px;height:18px"><use href="#i-baby"/></svg></div><div class="exp-txt"><h4>Accueil enfants</h4><p>Menu dédié et équipe aux petits soins. Cadre adapté aux familles.</p></div></div>
+        <div class="exp-item"><div class="exp-ico"><svg class="ico" style="width:18px;height:18px"><use href="#i-sparkle"/></svg></div><div class="exp-txt"><h4>Propreté irréprochable</h4><p>De la salle aux sanitaires — une priorité absolue pour notre équipe.</p></div></div>
+        <div class="exp-item"><div class="exp-ico"><svg class="ico" style="width:18px;height:18px"><use href="#i-tag"/></svg></div><div class="exp-txt"><h4>Prix attractifs</h4><p>Qualité premium à prix justes. La générosité des assiettes parle.</p></div></div>
+      </div>
+    </div>
+    <div class="exp-visual rvr">
+      <div class="exp-card-art">
+        <div class="exp-card-art-flame">🔥</div>
+        <div class="exp-card-art-txt">Grillades<br>au Feu de Bois</div>
+        <div class="exp-card-art-sub">Tradition ottomane · Thiais 94</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="sec">
+  <div class="wrap">
+    <div class="sec-hd rv" style="margin-bottom:2rem">
+      <span class="eyebrow">Galerie</span>
+      <h2 class="h-lg">L'univers Keyf</h2>
+    </div>
+    <div class="gal-g">
+      <div class="gi tall g-fire rv d1">
+        <div class="gi-bg"></div><div class="gi-overlay"></div>
+        <div class="gi-label"><div class="gi-label-ico">🔥</div><div class="gi-label-txt">Grillades</div></div>
+        <div class="gi-cap"><span>Grillades</span><p>Au feu de bois</p></div>
+      </div>
+      <div class="gi g-kebab rv d2">
+        <div class="gi-bg"></div><div class="gi-overlay"></div>
+        <div class="gi-label"><div class="gi-label-ico">🥙</div><div class="gi-label-txt">Kebab</div></div>
+        <div class="gi-cap"><span>Kebab</span><p>Généreux &amp; savoureux</p></div>
+      </div>
+      <div class="gi g-ambi rv d3">
+        <div class="gi-bg"></div><div class="gi-overlay"></div>
+        <div class="gi-label"><div class="gi-label-ico">🕯️</div><div class="gi-label-txt">Ambiance</div></div>
+        <div class="gi-cap"><span>Ambiance</span><p>Chaleureuse &amp; cosy</p></div>
+      </div>
+      <div class="gi wide g-rest rv d1">
+        <div class="gi-bg"></div><div class="gi-overlay"></div>
+        <div class="gi-label"><div class="gi-label-ico">🏠</div><div class="gi-label-txt">Le restaurant</div></div>
+        <div class="gi-cap"><span>Le restaurant</span><p>Cadre soigné · Thiais (94)</p></div>
+      </div>
+      <div class="gi g-saveurs rv d2">
+        <div class="gi-bg"></div><div class="gi-overlay"></div>
+        <div class="gi-label"><div class="gi-label-ico">🌿</div><div class="gi-label-txt">Saveurs</div></div>
+        <div class="gi-cap"><span>Saveurs</span><p>Authentiques</p></div>
+      </div>
+      <div class="gi g-maison rv d3">
+        <div class="gi-bg"></div><div class="gi-overlay"></div>
+        <div class="gi-label"><div class="gi-label-ico">⭐</div><div class="gi-label-txt">Fait maison</div></div>
+        <div class="gi-cap"><span>Fait maison</span><p>Produits artisanaux</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec">
+  <div class="wrap">
+    <div class="sec-hd rv"><span class="eyebrow">Ce qu'ils disent</span><h2 class="h-lg">Avis de nos clients</h2></div>
+    <div class="rat-sum rv">
+      <div class="rat-big"><div class="n">4.8</div><div class="stars">★★★★★</div><div class="t">+90 avis Google</div></div>
+      <div class="rat-div"></div>
+      <div class="rat-bars">
+        <div class="rb-row"><span class="lbl">5★</span><div class="rb-wrap"><div class="rb-fill" style="width:88%"></div></div><span class="pct">88%</span></div>
+        <div class="rb-row"><span class="lbl">4★</span><div class="rb-wrap"><div class="rb-fill" style="width:9%"></div></div><span class="pct">9%</span></div>
+        <div class="rb-row"><span class="lbl">3★</span><div class="rb-wrap"><div class="rb-fill" style="width:2%"></div></div><span class="pct">2%</span></div>
+        <div class="rb-row"><span class="lbl">2★</span><div class="rb-wrap"><div class="rb-fill" style="width:1%"></div></div><span class="pct">1%</span></div>
+        <div class="rb-row"><span class="lbl">1★</span><div class="rb-wrap"><div class="rb-fill" style="width:0%"></div></div><span class="pct">0%</span></div>
+      </div>
+    </div>
+    <div class="rev-outer rv" id="ro">
+      <div class="rev-track" id="rt">
+        <div class="rev-card"><div class="rev-hd"><div class="rev-av">Y</div><div><div class="rev-nm">Yacine Benzerga</div><div class="rev-mt">Décembre 2025</div><div class="stars">★★★★★</div></div></div><p class="rev-txt">Le meilleur restaurant turc dans lequel j'ai pu manger ! Les locaux sont super beaux et propres, les plats sont variés et délicieux, le personnel est hyper agréable ! Le tout à des prix tout à fait corrects !</p></div>
+        <div class="rev-card"><div class="rev-hd"><div class="rev-av">R</div><div><div class="rev-nm">Rayane Khalfane</div><div class="rev-mt">Mars 2026</div><div class="stars">★★★★★</div></div></div><p class="rev-txt">J'ai passé un moment tout simplement incroyable. L'ambiance est chaleureuse et familiale, on se sent vraiment bien dès qu'on franchit la porte. Les gérantes sont hyper gentilles et au petit soin avec chaque client.</p></div>
+        <div class="rev-card"><div class="rev-hd"><div class="rev-av">A</div><div><div class="rev-nm">Alain Keyis · Local Guide</div><div class="rev-mt">Novembre 2025</div><div class="stars">★★★★★</div></div></div><p class="rev-txt">Restaurant turc qualitatif. L'Adana au feu de bois est une valeur sûre : assaisonnement maîtrisé, cuisson précise, viande savoureuse. La carte est cohérente, pides disponibles, desserts turcs présents.</p></div>
+        <div class="rev-card"><div class="rev-hd"><div class="rev-av">H</div><div><div class="rev-nm">Houmam HAMWI · Local Guide</div><div class="rev-mt">Décembre 2025</div><div class="stars">★★★★★</div></div></div><p class="rev-txt">Moment délicieux passé dans ce restaurant turc. La décoration est chaleureuse et cosy, un accueil chaleureux et un service impeccable ! Les serveuses sont aux petits soins avec les enfants !</p></div>
+        <div class="rev-card"><div class="rev-hd"><div class="rev-av">F</div><div><div class="rev-nm">Francois GEOR · Local Guide</div><div class="rev-mt">Janvier 2026</div><div class="stars">★★★★★</div></div></div><p class="rev-txt">Quelle découverte — un sans faute. Culinairement parlant c'était exceptionnel. Beaucoup de leurs produits sont faits maison. Le service, une dame d'une gentillesse rare a pris le temps de répondre à toutes nos interrogations.</p></div>
+        <div class="rev-card"><div class="rev-hd"><div class="rev-av">T</div><div><div class="rev-nm">Thomas</div><div class="rev-mt">Janvier 2026</div><div class="stars">★★★★★</div></div></div><p class="rev-txt">Excellente expérience du début à la fin ! Tout a été parfait : la qualité des plats, l'ambiance et le service. Un grand merci à la dame qui s'est occupée de notre table. Je recommande chaudement.</p></div>
+        <div class="rev-card"><div class="rev-hd"><div class="rev-av">V</div><div><div class="rev-nm">Viktoria Gantet</div><div class="rev-mt">Septembre 2025</div><div class="stars">★★★★★</div></div></div><p class="rev-txt">Un vrai petit bijou culinaire ! Ce restaurant turc propose des kebabs absolument délicieux, préparés avec des ingrédients frais et parfaitement assaisonnés. La viande est tendre et savoureuse.</p></div>
+        <div class="rev-card"><div class="rev-hd"><div class="rev-av">S</div><div><div class="rev-nm">Soubhan Jamil · Local Guide</div><div class="rev-mt">Novembre 2025</div><div class="stars">★★★★★</div></div></div><p class="rev-txt">Le restaurant Keyf est excellent ! La nourriture est délicieuse et le service est impeccable. J'ai goûté le Beyti et l'Ali Nazik, c'était vraiment savoureux.</p></div>
+        <div class="rev-card"><div class="rev-hd"><div class="rev-av">N</div><div><div class="rev-nm">Nadin Rajput · Local Guide</div><div class="rev-mt">Août 2025</div><div class="stars">★★★★★</div></div></div><p class="rev-txt">Un excellent restaurant turc familial ! L'accueil est chaleureux et on s'y sent tout de suite à l'aise. La cuisine est délicieuse, pleine de saveurs authentiques, avec des plats généreux et bien présentés.</p></div>
+      </div>
+    </div>
+    <div class="rev-nav">
+      <button id="rp" aria-label="Précédent"><svg class="ico" style="width:14px;height:14px"><use href="#i-chev-l"/></svg></button>
+      <button id="rn" aria-label="Suivant"><svg class="ico" style="width:14px;height:14px"><use href="#i-chev-r"/></svg></button>
+    </div>
+    <div class="rev-dots" id="rd"></div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="sec">
+  <div class="wrap">
+    <div class="sec-hd rv"><span class="eyebrow">Événements &amp; groupes</span><h2 class="h-lg">Vos moments spéciaux</h2><p style="max-width:520px;margin:.9rem auto 0;font-size:.88rem;color:var(--mid);line-height:1.8">Keyf Restaurant est le lieu idéal pour vos célébrations, repas d'affaires et soirées en groupe.</p></div>
+    <div class="ev-g">
+      <div class="ev-c rv d1"><div class="ev-ico"><svg class="ico" style="width:30px;height:30px"><use href="#i-cake"/></svg></div><h3>Anniversaires &amp; fêtes</h3><p>Nous pouvons accueillir des groupes jusqu'à 30 personnes avec une décoration et un menu sur mesure. Contactez-nous pour personnaliser votre soirée.</p><a href="#contact" class="btn btn-o">Nous contacter <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow-r"/></svg></a><div class="ev-bg"><svg class="ico" style="width:80px;height:80px"><use href="#i-cake"/></svg></div></div>
+      <div class="ev-c rv d2"><div class="ev-ico"><svg class="ico" style="width:30px;height:30px"><use href="#i-brief"/></svg></div><h3>Repas d'affaires</h3><p>Un cadre élégant et une cuisine raffinée pour impressionner vos partenaires ou récompenser vos équipes. Service rapide et plats d'exception.</p><a href="#contact" class="btn btn-o">Réserver <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow-r"/></svg></a><div class="ev-bg"><svg class="ico" style="width:80px;height:80px"><use href="#i-brief"/></svg></div></div>
+      <div class="ev-c rv d3"><div class="ev-ico"><svg class="ico" style="width:30px;height:30px"><use href="#i-users"/></svg></div><h3>Repas de famille</h3><p>Notre espace accueillant, notre menu enfant, et notre équipe attentionnée font de chaque repas de famille un moment de bonheur inoubliable.</p><a href="#contact" class="btn btn-o">Réserver <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow-r"/></svg></a><div class="ev-bg"><svg class="ico" style="width:80px;height:80px"><use href="#i-users"/></svg></div></div>
+      <div class="ev-c rv d4"><div class="ev-ico"><svg class="ico" style="width:30px;height:30px"><use href="#i-utensils"/></svg></div><h3>Menu enfant</h3><p>Des menus dédiés aux enfants, des plats adaptés et une équipe aux petits soins avec les plus jeunes. Parce que les bons moments se vivent en famille.</p><a href="#contact" class="btn btn-o">En savoir plus <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow-r"/></svg></a><div class="ev-bg"><svg class="ico" style="width:80px;height:80px"><use href="#i-utensils"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="wrap">
+    <div class="sec-hd rv"><span class="eyebrow">Réservation</span><h2 class="h-lg">Réservez votre table</h2></div>
+    <div class="ct-g">
+      <div class="rvl">
+        <h3 class="h-md" style="margin-bottom:.4rem">Informations pratiques</h3>
+        <div class="gdiv"><span>✦</span></div>
+        <div class="ct-items">
+          <div class="ct-item"><div class="ct-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-pin"/></svg></div><div class="ct-txt"><h4>Adresse</h4><p>Thiais, Val-de-Marne (94)<br>Île-de-France, France</p></div></div>
+          <div class="ct-item"><div class="ct-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-clock"/></svg></div><div class="ct-txt"><h4>Horaires</h4><div class="hr-g"><div class="hr-row"><span class="day">Lun – Ven</span><span class="time">11h – 23h</span></div><div class="hr-row"><span class="day">Samedi</span><span class="time">11h – 23h30</span></div><div class="hr-row"><span class="day">Dimanche</span><span class="time">11h – 22h30</span></div></div><p style="margin-top:.5rem;font-size:.73rem;color:var(--mid)">Ouvert 7j/7 — à vérifier sur Google Maps</p></div></div>
+          <div class="ct-item"><div class="ct-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-ig"/></svg></div><div class="ct-txt"><h4>Réseaux sociaux</h4><p><a href="https://www.instagram.com/keyf_restaurant_grill/" target="_blank" rel="noopener">@keyf_restaurant_grill</a><br><a href="https://www.instagram.com/keyf.etgrillhouse/" target="_blank" rel="noopener">@keyf.etgrillhouse</a></p></div></div>
+          <div class="ct-item"><div class="ct-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-leaf"/></svg></div><div class="ct-txt"><h4>Certification</h4><p>Cuisine 100% Halal · Ingrédients frais · Fait maison</p></div></div>
+          <div class="ct-item"><div class="ct-ico"><svg class="ico" style="width:15px;height:15px"><use href="#i-car"/></svg></div><div class="ct-txt"><h4>Accès</h4><p>Parking disponible à proximité<br>Accessible en transport en commun</p></div></div>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="form-box">
+          <h3>Demande de réservation</h3>
+          <form id="rf" onsubmit="submitForm(event)">
+            <div class="f-row">
+              <div class="fg"><label>Prénom</label><input type="text" placeholder="Votre prénom" required/></div>
+              <div class="fg"><label>Nom</label><input type="text" placeholder="Votre nom" required/></div>
+            </div>
+            <div class="f-row">
+              <div class="fg"><label>Téléphone</label><input type="tel" placeholder="06 XX XX XX XX" required/></div>
+              <div class="fg"><label>Email</label><input type="email" placeholder="votre@email.com"/></div>
+            </div>
+            <div class="f-row">
+              <div class="fg"><label>Date</label><input type="date" required/></div>
+              <div class="fg"><label>Heure</label>
+                <select><option value="">Choisir...</option><option>12h00</option><option>12h30</option><option>13h00</option><option>13h30</option><option>19h00</option><option>19h30</option><option>20h00</option><option>20h30</option><option>21h00</option></select>
+              </div>
+            </div>
+            <div class="fg"><label>Personnes</label>
+              <select><option>1 personne</option><option>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 à 8 personnes</option><option>9 à 15 personnes</option><option>16 à 30 personnes</option></select>
+            </div>
+            <div class="fg"><label>Message (facultatif)</label><textarea placeholder="Occasion spéciale, allergies..."></textarea></div>
+            <button type="submit" class="btn btn-g" style="width:100%;justify-content:center">
+              <svg class="ico" style="width:13px;height:13px"><use href="#i-send"/></svg> Envoyer la demande
+            </button>
+            <p class="f-note"><svg class="ico" style="width:12px;height:12px;color:var(--gold)"><use href="#i-info"/></svg> Confirmation par téléphone dans les 24h.</p>
+          </form>
+          <div id="fs" style="display:none;text-align:center;padding:2rem">
+            <svg class="ico" style="width:40px;height:40px;color:var(--gold);display:block;margin:0 auto 1rem"><use href="#i-check-c"/></svg>
+            <h4 style="font-family:var(--h);font-size:1.5rem;color:var(--cream);margin-bottom:.4rem">Demande envoyée !</h4>
+            <p style="font-size:.83rem;color:var(--mid)">Merci. Notre équipe vous contactera très prochainement pour confirmer votre table.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map-sec">
+  <div class="map-wrap">
+    <iframe title="Keyf Restaurant Thiais" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2628.1!2d2.4023!3d48.7539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e67500190447f1%3A0xd3cb8127af709ba5!2sKEYF%20-%20RESTAURANT!5e0!3m2!1sfr!2sfr!4v1744700000000!5m2!1sfr!2sfr" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-card">
+      <h3>Keyf Restaurant</h3>
+      <div class="map-row"><svg class="ico map-row-ico"><use href="#i-pin"/></svg> Thiais, Val-de-Marne (94)</div>
+      <div class="map-row"><svg class="ico map-row-ico"><use href="#i-star"/></svg> Note Google : 4.8 / 5 ★</div>
+      <div class="map-row"><svg class="ico map-row-ico"><use href="#i-leaf"/></svg> Cuisine turque Halal</div>
+      <div class="map-row"><svg class="ico map-row-ico"><use href="#i-fire"/></svg> Grill au feu de bois</div>
+      <a href="https://www.google.com/maps/place/KEYF+-+RESTAURANT/@48.7539604,2.4046865,16z" target="_blank" rel="noopener" class="btn btn-g" style="width:100%;justify-content:center;margin-top:1.1rem">
+        <svg class="ico" style="width:13px;height:13px"><use href="#i-dir"/></svg> Itinéraire
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div class="foot-brand">
+        <span class="logo">Keyf.</span>
+        <p>Restaurant grill turc authentique à Thiais (94). Grillades au feu de bois, cuisine halal maison, ambiance chaleureuse pour tous vos moments.</p>
+        <div class="soc">
+          <a href="https://www.instagram.com/keyf_restaurant_grill/" target="_blank" rel="noopener" class="soc-a" aria-label="Instagram"><svg class="ico" style="width:15px;height:15px"><use href="#i-ig"/></svg></a>
+          <a href="https://www.facebook.com/groups/431288120629545/posts/2202321653526174/" target="_blank" rel="noopener" class="soc-a" aria-label="Facebook"><svg class="ico" style="width:14px;height:14px"><use href="#i-fb"/></svg></a>
+          <a href="https://www.tiktok.com/@keyf_restaurant_grill" target="_blank" rel="noopener" class="soc-a" aria-label="TikTok"><svg class="ico" style="width:14px;height:14px"><use href="#i-tt"/></svg></a>
+          <a href="https://www.google.com/maps/place/KEYF+-+RESTAURANT/@48.7539604,2.4046865,16z" target="_blank" rel="noopener" class="soc-a" aria-label="Google Maps"><svg class="ico" style="width:14px;height:14px"><use href="#i-gg"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col"><h4>Navigation</h4><ul><li><a href="#about">Notre histoire</a></li><li><a href="#menu">La carte</a></li><li><a href="#gallery">Galerie</a></li><li><a href="#reviews">Avis clients</a></li><li><a href="#events">Événements</a></li><li><a href="#contact">Réserver</a></li></ul></div>
+      <div class="foot-col"><h4>Spécialités</h4><ul><li><a href="#menu">Adana au feu de bois</a></li><li><a href="#menu">Beyti</a></li><li><a href="#menu">Ali Nazik</a></li><li><a href="#menu">Kebab</a></li><li><a href="#menu">Pide</a></li><li><a href="#menu">Desserts turcs</a></li></ul></div>
+      <div class="foot-col"><h4>Contact</h4><p>Thiais, Val-de-Marne (94)<br>Île-de-France</p><br><p>Ouvert 7j/7<br>Midi &amp; soir</p><br><span class="halal"><svg class="ico" style="width:11px;height:11px"><use href="#i-leaf"/></svg> 100% Halal</span></div>
+    </div>
+    <div class="foot-bot">
+      <p>© 2026 Keyf Restaurant · Tous droits réservés</p>
+      <p>Conçu avec <span style="color:var(--gold)">♥</span> pour les amoureux de la cuisine turque</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Preloader : JS accélère, CSS garantit la disparition ── */
+function hideLoader(){
+  var p=document.getElementById('preloader');
+  if(p){p.classList.add('gone')}
+  var h=document.getElementById('hero');
+  if(h){h.style.opacity='1'}
+}
+// DOMContentLoaded = pas besoin d'attendre les images/fonts
+document.addEventListener('DOMContentLoaded',function(){setTimeout(hideLoader,900)});
+// Sécurité : si DOMContentLoaded déjà passé
+if(document.readyState!=='loading'){setTimeout(hideLoader,600)}
+
+/* ── Ember particles ── */
+(function(){
+  var c=document.getElementById('embers');
+  if(!c)return;
+  for(var i=0;i<18;i++){
+    var e=document.createElement('div');
+    e.className='ember';
+    var s=Math.random()*4+2;
+    e.style.cssText='width:'+s+'px;height:'+s+'px;left:'+Math.random()*100+'%;--dx:'+((Math.random()-0.5)*120)+'px;animation-duration:'+(Math.random()*6+5)+'s;animation-delay:'+Math.random()*6+'s';
+    c.appendChild(e);
+  }
+})();
+
+/* ── Navbar & back-to-top ── */
+var nav=document.getElementById('nav'),btt=document.getElementById('btt');
+window.addEventListener('scroll',function(){
+  var s=window.scrollY>60;
+  nav.classList.toggle('sc',s);
+  btt.classList.toggle('on',s);
+},{passive:true});
+btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+/* ── Mobile menu ── */
+var burger=document.getElementById('burger'),mm=document.getElementById('mm'),ov=document.getElementById('ov');
+function toggleMenu(open){burger.classList.toggle('on',open);mm.classList.toggle('on',open);ov.classList.toggle('on',open);document.body.style.overflow=open?'hidden':''}
+burger.addEventListener('click',function(){toggleMenu(!mm.classList.contains('on'))});
+ov.addEventListener('click',function(){toggleMenu(false)});
+document.querySelectorAll('.ml').forEach(function(l){l.addEventListener('click',function(){toggleMenu(false)})});
+
+/* ── Scroll reveal ── */
+var ro2=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro2.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(function(el){ro2.observe(el)});
+
+/* ── Counter ── */
+var co=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var el=e.target,target=parseFloat(el.dataset.t),dec=parseInt(el.dataset.d||'0');
+    var dur=1500,step=16,inc=target/(dur/step),cur=0;
+    var ti=setInterval(function(){cur=Math.min(cur+inc,target);el.textContent=cur.toFixed(dec);if(cur>=target)clearInterval(ti)},step);
+    co.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('.stat-n[data-t]').forEach(function(c){co.observe(c)});
+
+/* ── Smooth anchors ── */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var t=document.querySelector(a.getAttribute('href'));
+    if(!t)return;e.preventDefault();
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+/* ── Form ── */
+function submitForm(e){
+  e.preventDefault();
+  document.getElementById('rf').style.display='none';
+  document.getElementById('fs').style.display='block';
+}
+
+/* ── Reviews Slider ── */
+(function(){
+  var outer=document.getElementById('ro'),track=document.getElementById('rt'),dotsEl=document.getElementById('rd');
+  var cards=Array.from(track.querySelectorAll('.rev-card'));
+  var GAP=16,perView=3,pages=1,current=0,cw=0,timer;
+  function layout(){
+    var ow=outer.offsetWidth;
+    perView=ow<560?1:ow<860?2:3;
+    pages=Math.ceil(cards.length/perView);
+    cw=Math.floor((ow-GAP*(perView-1))/perView);
+    cards.forEach(function(c,i){c.style.width=cw+'px';c.style.marginRight=(i<cards.length-1?GAP:0)+'px'});
+    if(current>=pages)current=0;
+  }
+  function buildDots(){
+    dotsEl.innerHTML='';
+    for(var i=0;i<pages;i++){
+      var d=document.createElement('div');d.className='dot'+(i===current?' on':'');
+      (function(idx){d.addEventListener('click',function(){goTo(idx);reset()})})(i);
+      dotsEl.appendChild(d);
+    }
+  }
+  function goTo(i){
+    current=((i%pages)+pages)%pages;
+    track.style.transform='translateX(-'+current*perView*(cw+GAP)+'px)';
+    dotsEl.querySelectorAll('.dot').forEach(function(d,idx){d.classList.toggle('on',idx===current)});
+  }
+  function reset(){clearInterval(timer);timer=setInterval(function(){goTo(current+1)},4500)}
+  function init(){layout();buildDots();goTo(0);reset()}
+  document.getElementById('rp').addEventListener('click',function(){goTo(current-1);reset()});
+  document.getElementById('rn').addEventListener('click',function(){goTo(current+1);reset()});
+  var touchX=0;
+  outer.addEventListener('touchstart',function(e){touchX=e.changedTouches[0].clientX},{passive:true});
+  outer.addEventListener('touchend',function(e){var d=touchX-e.changedTouches[0].clientX;if(Math.abs(d)>45){goTo(d>0?current+1:current-1);reset()}},{passive:true});
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout();buildDots();goTo(current)},120)});
+  if(document.readyState==='complete')init();else window.addEventListener('load',init);
+  setTimeout(init,300); // backup init
+})();
+</script>
+</body>
+</html>
